@@ -362,7 +362,8 @@ theorem ring_loading_nine_eighths_sequence_lower_bound :
       · simp [b, h]
       · rcases hz i with hv | hu
         · exact absurd hv h
-        · simp [b, h, hu]
+        · simp only [b, decide_eq_false h, Bool.false_eq_true, ↓reduceIte]
+          exact hu.symm
     obtain ⟨k, hk⟩ := RingLoadingNineEighths.checkBB_sound 18 b 15 0 0 0 0
       (RingLoadingNineEighths.sufSum RingLoadingNineEighths.vInt 15 0 : ℤ)
       (RingLoadingNineEighths.sufSum RingLoadingNineEighths.uInt 15 0 : ℤ)
