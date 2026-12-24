@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formal 9/8 Lower Bound for the Schrijver-Seymour-Winkler Ring Loading Constant (C_95a)"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide,
+    zero custom definitions in Challenge.lean) certifying the 9 / 8 = 1.125 lower bound for the
+    Schrijver-Seymour-Winkler ring loading sequence constant beta = C_95
+    (teorth/optimizationproblems/constants/95a.md; Problem 61 of the AlphaEvolve problem
+    repository). Verifies the 15-term dyadic 1/16 sequence certificate via a 569-leaf
+    kernel-reducible integer branch-and-bound checker checkBB_sound proved by rfl.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["math.CO", "math.OC", "cs.DM"]
+  msc2020: ["05C38", "90C27", "68R10"]
+
+sources:
+  - title: "Problem 61 (Ring Loading): new lower bound C >= 9/8"
+    authors:
+      - "Maks23"
+      - "Karl Daeubel"
+      - "Vaibhav Yadav"
+      - "C. Toledo"
+    id: "https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/12"
+    type: "other"
+    location: "Google DeepMind AlphaEvolve Repository of Problems, Issue #12 (October 8, 2026)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "First established the 9 / 8 lower bound for the Schrijver-Seymour-Winkler sequence constant via explicit dyadic 1/16 instances."
+  - title: "The 9/8 lower bound for ring loading: an independent rediscovery"
+    authors:
+      - "Thanh Van Nguyen"
+    id: "https://github.com/Thanh-Van-2001/ring-loading-9-8/tree/58dd7e8d16bfb1bc177a48f99ad5811897a7aa2a"
+    type: "other"
+    location: "Explicit m = 15 dyadic 1/16 sequence instance in README.md and paper/main.pdf (2026)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: "Provides the explicit 15-term dyadic 1/16 sequence certified in Lean 4 in this repository."
+  - title: "The ring loading problem"
+    authors:
+      - "Alexander Schrijver"
+      - "Paul Seymour"
+      - "Peter Winkler"
+    id: "https://doi.org/10.1137/S0895480195294994"
+    type: "paper"
+    location: "SIAM Journal on Discrete Mathematics 11 (1998), no. 1, 1-14"
+    relationship: "background"
+    note: "Introduces the ring loading problem and the sequence balancing constant beta = C_95."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://teorth.github.io/optimizationproblems/constants/95a.html"
+    relationship: "extends"
+    note: >-
+      Provides a Lean 4.37.1 + Mathlib formalization (zero sorry, zero native_decide) of the
+      9 / 8 lower bound entry in the Optimization Problems and Constants catalog (Constant 95a),
+      pairing with the registered upper-bound entries PALOMAR-2026-12-15-000068 and PALOMAR-2026-12-19-000227.
+
+status:
+  scope: >-
+    Unconditionally proves both the Boolean-choice rational bound ring_loading_c95a_lower_bound
+    ((9 : Q) / 8 <= c_rec) and the direct real-sequence theorem
+    ring_loading_nine_eighths_sequence_lower_bound using only standard Mathlib definitions,
+    zero sorry, zero native_decide, and standard axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-4-carbon"
+        - "gemini-4-neon"
+      framework: "Reflective Integer Branch-and-Bound Kernel Verification"
+      tool_setup: >-
+        3-sided prefix/suffix integer branch-and-bound checker checkBB proved sound in Lean 4.37.1
+        and evaluated on the 569-leaf 15-term dyadic 1/16 tree via kernel rfl, verified across
+        Lean v4.37.1, con-ron, and NanoDa via lake comparator.
+      cost:
+        wall_time: "1 hour"
+        spend_usd: "subscription-based"
+        hardware: "Windows workstation + Linux 64 GB verification node"
+      prompting_notes: >-
+        Stated Challenge.lean purely in terms of Nat, Q, Fin, Bool, Real, and Finset.sum with
+        zero custom definitions to match the catalog convention of constants/95a.md.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704), with complete
+    machine-checked proofs in Lean 4.37.1 + Mathlib v4.37.1.
+
+fidelity:
+  divergences: >-
+    None: ring_loading_nine_eighths_sequence_lower_bound is the literal existential lower-bound
+    counterpart of the sequence inequality defining C_95 in teorth/optimizationproblems/constants/95a.md
+    (using Finset.univ.filter (i.val < k.val) and (k.val <= i.val) for k : Fin (m + 1), covering all
+    m + 1 prefix cuts including both empty and full cuts).
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Self-assessed by Aleksei Voskresenskii: verified zero custom definitions in Challenge.lean,
+    absence of sorry and native_decide, and full 3-kernel replay via lake comparator.
+
+alignment:
+  namespace: "RingLoading"
+  statements:
+    - source: "9/8 lower bound for the Schrijver-Seymour-Winkler sequence constant C_95a (Boolean-choice witness)"
+      lean: "RingLoading.ring_loading_c95a_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Exhibits c_rec = 9 / 8, m = 15, and dyadic 1/16 vectors u, v in [0, 1]^15 forcing a cut >= 9 / 8 for every Boolean choice vector."
+    - source: "9/8 lower bound for C_95a in direct sequence form z_i in {v_i, -u_i} (constants/95a.md)"
+      lean: "RingLoading.ring_loading_nine_eighths_sequence_lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Proves directly with zero custom definitions that every z : Fin m -> Real with z_i in {v_i, -u_i} has a cut of imbalance at least 9 / 8."
+
+acknowledgements: >-
+  Alexander Schrijver, Paul Seymour, and Peter Winkler for the ring loading problem; Maks23,
+  Karl Daeubel, Vaibhav Yadav, C. Toledo, and Thanh Van Nguyen for the 9 / 8 dyadic certificates;
+  Terence Tao and the Optimization Problems catalog maintainers; and the Lean 4, Mathlib4,
+  leanprover/comparator, and Palomar Registry teams.
