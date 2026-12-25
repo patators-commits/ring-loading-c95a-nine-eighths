@@ -1,0 +1,32 @@
+{
+  "title": "Formal 9/8 Lower Bound for the Schrijver-Seymour-Winkler Ring Loading Constant (C_95a)",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide, zero custom definitions in Challenge.lean) certifying the 9 / 8 = 1.125 lower bound for the Schrijver-Seymour-Winkler ring loading sequence constant beta = C_95 (teorth/optimizationproblems/constants/95a.md; Problem 61 of the AlphaEvolve problem repository). Verifies the 15-term dyadic 1/16 sequence certificate via a 569-leaf kernel-reducible integer branch-and-bound checker checkBB_sound proved by rfl.</p><p>Verified with zero <code>sorry</code> and zero <code>native_decide</code> across three independent Lean 4 kernels (<code>Lean v4.37.1</code>, <code>con-ron</code>, and <code>NanoDa</code>) via <code>lake comparator</code>, accompanying <em>Action Sufficiency, Resource Economy, and Distributed Intelligence</em> (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "ring loading",
+    "Schrijver-Seymour-Winkler",
+    "combinatorial optimization",
+    "Action Sufficiency Theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/ring-loading-c95a-nine-eighths",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
