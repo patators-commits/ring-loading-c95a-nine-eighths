@@ -9,6 +9,7 @@ Unconditional **Lean 4.37.1 + Mathlib v4.37.1** formalization certifying the **`
 - **Toolchain:** `leanprover/lean4:v4.37.1` + `mathlib4` `v4.37.1`
 - **Verification Kernels:** `Lean` (`v4.37.1`), `con-ron`, and `NanoDa` via `lake comparator`
 - **Axioms:** `propext`, `Classical.choice`, `Quot.sound` (`0` `sorry`, `0` `native_decide`)
+- **Methodology Reference:** *Action Sufficiency, Resource Economy, and Distributed Intelligence* ([`doi:10.5281/zenodo.25601139`](https://doi.org/10.5281/zenodo.25601139))
 - **License:** Apache-2.0
 
 ---
